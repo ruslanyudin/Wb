@@ -11,7 +11,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import { WBClient } from "./client.js";
 import { getTokenFromEnv } from "./config.js";
-import { formatToolResult, handleTool, toolSchemas, type ToolName } from "./tools.js";
+import { formatToolResult, handleTool, toolSchemas, type ToolName } from "./tools/index.js";
 
 const token = getTokenFromEnv();
 
@@ -27,7 +27,7 @@ const client = new WBClient({ token });
 
 const server = new McpServer({
   name: "wb-mcp-server",
-  version: "1.0.0",
+  version: "1.1.0",
 });
 
 function toShape(schema: Record<string, z.ZodTypeAny>): z.ZodRawShape {
